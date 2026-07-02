@@ -116,6 +116,8 @@
         <a href="https://brasero0945.s4shops.com/" target="_blank" rel="noopener" class="btn btn--ember">Order Online</a>
       </div>
 
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Language / Idioma" title="English / Español"><span data-l="en">EN</span><span data-l="es">ES</span></button>
+
       <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
         <span></span><span></span><span></span>
       </button>
@@ -158,7 +160,7 @@
           <span class="line"><span data-hero-line>Brasero</span></span>
         </h1>
         <p class="hero__script" data-reveal>Cocina Mexicana</p>
-        <p class="hero__tagline" data-reveal>Authentic Jalisco street-food — quesabirria, tortas ahogadas<br />and hand-made tacos, fired over the brasero.</p>
+        <p class="hero__tagline" data-reveal data-i18n="0">Authentic Jalisco street-food — quesabirria, tortas ahogadas<br />and hand-made tacos, fired over the brasero.</p>
         <div class="hero__cta" data-reveal>
           <a href="https://brasero0945.s4shops.com/" target="_blank" rel="noopener" class="btn btn--ember btn--lg">Order Online</a>
           <a href="#menu" class="btn btn--ghost-light btn--lg">View the Menu</a>
@@ -176,16 +178,16 @@
       <div class="story__grid">
         <div class="story__text">
           <p class="kicker" data-reveal>Nuestra Historia</p>
-          <h2 class="story__head" data-reveal>
+          <h2 class="story__head" data-reveal data-i18n="1">
             A family kitchen, lit by the <em>brasero</em>.
           </h2>
-          <p data-reveal>
+          <p data-reveal data-i18n="2">
             Brasero Cocina Mexicana brings the authentic flavors of <em>Jalisco, Mexico</em>
             to Davenport. Opened in April 2025 by husband-and-wife team Jasmine and Armando
             — alongside their four children — it's a warm, family-friendly spot built around
             the street-food classics they grew up on.
           </p>
-          <p data-reveal>
+          <p data-reveal data-i18n="3">
             The name <em>Brasero</em> — a charcoal brazier — nods to the live-fire,
             grill-forward cooking at the heart of the kitchen. Hand-made tacos, slow-cooked
             birria, tortas ahogadas drowned in habanero sauce, and refreshing house-made
@@ -225,7 +227,7 @@
     <section class="sig" id="signatures">
       <div class="sig__intro">
         <p class="kicker kicker--onDark" data-reveal>Las Especialidades</p>
-        <h2 class="section-head section-head--light" data-reveal>Dishes worth<br />the drive.</h2>
+        <h2 class="section-head section-head--light" data-reveal data-i18n="4">Dishes worth<br />the drive.</h2>
       </div>
 
       <!-- Row 1 — Quesabirria -->
@@ -294,7 +296,7 @@
     <section class="menu" id="menu">
       <div class="menu__head">
         <p class="kicker" data-reveal>El Menú</p>
-        <h2 class="section-head" data-reveal>Made by hand,<br />off the <em>brasero</em>.</h2>
+        <h2 class="section-head" data-reveal data-i18n="5">Made by hand,<br />off the <em>brasero</em>.</h2>
         <p class="menu__note" data-reveal>Jalisco street-food classics, from antojitos to especialidades.
           Lead with our signature quesabirria and tortas ahogadas — then build your own tacos and
           finish with churros or flan.</p>
@@ -507,7 +509,7 @@
       <div class="visit__grid">
         <div class="visit__info">
           <p class="kicker" data-reveal>Visítanos</p>
-          <h2 class="section-head" data-reveal>Find us in<br />Davenport.</h2>
+          <h2 class="section-head" data-reveal data-i18n="6">Find us in<br />Davenport.</h2>
 
           <div class="visit__block" data-reveal>
             <h3>Address</h3>
@@ -569,7 +571,7 @@
             <span class="brandmark__sub">Cocina Mexicana</span>
           </span>
         </a>
-        <p class="footer__tag">Authentic Jalisco street-food, fired over the brasero.<br />Davenport, Iowa.</p>
+        <p class="footer__tag" data-i18n="7">Authentic Jalisco street-food, fired over the brasero.<br />Davenport, Iowa.</p>
       </div>
 
       <div class="footer__col">
@@ -617,5 +619,96 @@
 
   <!-- Visibility failsafe -->
   <script>setTimeout(function(){document.querySelectorAll(".reveal,[data-reveal]").forEach(function(e){e.classList.add("is-visible")});document.querySelectorAll("[data-hero-line],.hero__line,.hero__title .line>span").forEach(function(e){e.style.opacity="1";e.style.transform="none";e.style.visibility="visible"})},2200);</script>
+
+  <!-- ===== EN/ES language toggle ===== -->
+  <style id="i18n-style">
+    .lang-toggle{display:inline-flex;align-items:center;border:1.4px solid currentColor;border-radius:999px;overflow:hidden;background:transparent;cursor:pointer;padding:0;margin:0 .55rem 0 0;font-family:inherit;vertical-align:middle;opacity:.82;-webkit-tap-highlight-color:transparent;flex:0 0 auto}
+    .lang-toggle:hover{opacity:1}
+    .lang-toggle span{display:block;padding:.36em .56em;font-size:.68rem;font-weight:800;letter-spacing:.04em;color:currentColor;line-height:1;transition:background .15s,color .15s}
+    .lang-toggle span.on{background:#c14c09;color:#fff}
+    @media(max-width:600px){ .lang-toggle{margin-right:.5rem} .lang-toggle span{padding:.34em .48em;font-size:.66rem} }
+    html[lang="es"] .hours tr.is-now td::after{ content:" \00b7  Abierto ahora" !important; }
+  </style>
+  <script id="i18n-script">
+
+  (function(){
+    var TEXT = {"Story": "Historia", "Signatures": "Especialidades", "Menu": "Menú", "Gallery": "Galería", "Visit": "Visítanos", "Order Online": "Ordena en línea", "Call (563) 296-9708": "Llama al (563) 296-9708", "View the Menu": "Ver el menú", "Scroll": "Desliza", "Meet the signatures →": "Conoce las especialidades →", "Esquite, served the Jalisco way — on the board, off the brasero": "Esquite, servido al estilo Jalisco — en la tabla, directo del brasero", "Opened in Davenport": "Abrimos en Davenport", "Authentic regional roots": "Auténticas raíces regionales", "Family owned & run": "Propiedad y manejo familiar", "Yelp Mexican in Davenport": "Comida mexicana de Yelp en Davenport", "Three toasted corn-tortilla quesadillas, folded and stuffed with slow-cooked birria beef, served with a deep, smoky consomé for dipping. The dish reviewers call \"out of this world flavors.\"": "Tres quesadillas de tortilla de maíz doradas, dobladas y rellenas de birria de res de cocción lenta, servidas con un consomé profundo y ahumado para remojar. El platillo que las reseñas describen como \"out of this world flavors\".", "Three tender Arrachera (skirt steak) tacos, each crowned with a grilled poblano pepper stuffed with melted Chihuahua cheese — our namesake plate, straight off the grill.": "Tres suaves tacos de arrachera, cada uno coronado con un chile poblano asado relleno de queso Chihuahua fundido — el platillo que nos da nombre, directo de la parrilla.", "Guadalajara's signature \"drowned\" sandwich — Mexican Bolillo bread filled with your choice of meat, beans and green cabbage, then drowned in a mild habanero sauce.": "La torta \"ahogada\" insignia de Guadalajara — bolillo relleno con la carne de tu elección, frijoles y repollo, todo bañado en una salsa suave de habanero.", "Chunky avocado mashed to order with lime, cilantro, serrano and red onion, finished with sweet pineapple and served in the stone molcajete — pure table theater.": "Aguacate en trozos, machacado al momento con limón, cilantro, serrano y cebolla morada, rematado con piña dulce y servido en molcajete de piedra — puro espectáculo en la mesa.", "See it on the menu →": "Míralo en el menú →", "Jalisco street-food classics, from antojitos to especialidades. Lead with our signature quesabirria and tortas ahogadas — then build your own tacos and finish with churros or flan.": "Clásicos callejeros de Jalisco, de los antojitos a las especialidades. Empieza con nuestra quesabirria y tortas ahogadas — luego arma tus propios tacos y termina con churros o flan.", "Appetizers": "Entradas", "& Postres": "y Postres", "Sautéed sweet corn, queso fresco, poblano peppers and onions in a special cream, with tortilla chips.": "Maíz dulce salteado, queso fresco, chile poblano y cebolla en una crema especial, con totopos.", "Toasted corn on the cob smothered in mayo, rolled in queso fresco, topped with hot Cheetos and chipotle cream.": "Elote tostado untado con mayonesa, revolcado en queso fresco y coronado con Cheetos picantes y crema de chipotle.", "Chunky avocado with lime, cilantro, serrano, red onion and pineapple.": "Aguacate en trozos con limón, cilantro, serrano, cebolla morada y piña.", "Melted Monterrey and Chihuahua cheese topped with grilled chorizo, served with tortillas.": "Queso Monterrey y Chihuahua fundido, coronado con chorizo asado y servido con tortillas.", "Three fried empanadas, filled with chicken tinga or cheesy shrimp.": "Tres empanadas fritas, rellenas de tinga de pollo o de camarón con queso.", "Three tender Arrachera tacos topped with a grilled poblano pepper stuffed with Chihuahua cheese.": "Tres suaves tacos de arrachera coronados con chile poblano asado relleno de queso Chihuahua.", "Four steak tacos topped with cilantro, onion, queso fresco and sliced avocado.": "Cuatro tacos de res con cilantro, cebolla, queso fresco y rebanadas de aguacate.", "Three soft corn tortillas with choice of meat (asada, al pastor, pollo asado) and two toppings.": "Tres tortillas de maíz suaves con carne a elegir (asada, al pastor, pollo asado) y dos complementos.", "Three toasted corn-tortilla quesadillas folded and stuffed with slow-cooked birria beef.": "Tres quesadillas de tortilla de maíz doradas, dobladas y rellenas de birria de res de cocción lenta.", "Mexican Bolillo bread filled with your choice of meat, beans and green cabbage, drowned in a mild habanero sauce.": "Bolillo relleno con la carne de tu elección, frijoles y repollo, ahogado en una salsa suave de habanero.", "Two layers of 12-inch flour tortillas stuffed with melted cheese and slow-cooked birria.": "Dos capas de tortillas de harina de 12 pulgadas rellenas de queso fundido y birria de cocción lenta.", "Mexican hominy soup with tender pork simmered in a rich, smoky red guajillo broth.": "Sopa mexicana de maíz pozolero con cerdo tierno, cocido a fuego lento en un rico caldo rojo de guajillo ahumado.", "Homemade tortilla chips simmered in your choice of red or green salsa.": "Totopos caseros bañados en salsa roja o verde, a tu elección.", "Crispy fried churros, dusted in cinnamon sugar.": "Churros crujientes, espolvoreados con azúcar y canela.", "Classic Mexican caramel custard.": "El clásico flan mexicano de caramelo.", "Two Texas toast drenched in tres leches sauce, vanilla bean ice cream and Oreo crumbs.": "Dos panes tostados estilo Texas bañados en salsa de tres leches, con helado de vainilla y trocitos de Oreo.", "Refreshing house-made fruit waters — horchata, jamaica and seasonal flavors.": "Refrescantes aguas frescas de la casa — horchata, jamaica y sabores de temporada.", "from $11.25": "desde $11.25", "from $8.75": "desde $8.75", "House-made": "De la casa", "Menu items & prices reflect the Brasero family kitchen and may vary — please call to confirm today's offerings.": "Los platillos y precios reflejan la cocina familiar de Brasero y pueden variar — llama para confirmar el menú de hoy.", "Call to Order · (563) 296-9708": "Llama para ordenar · (563) 296-9708", "Off the brasero.": "Directo del brasero.", "The Brasero way.": "El estilo Brasero.", "Authentic Jalisco": "Jalisco auténtico", "Tortas ahogadas, quesabirria and street-food classics, made the real way.": "Tortas ahogadas, quesabirria y clásicos callejeros, hechos como debe ser.", "Live-Fire Grill": "Parrilla de fuego vivo", "Our name says it — the brasero, a charcoal brazier, sits at the heart of the kitchen.": "Nuestro nombre lo dice — el brasero, un anafre de carbón, es el corazón de la cocina.", "House Aguas Frescas": "Aguas frescas de la casa", "Horchata, jamaica and seasonal fruit waters, made fresh in-house every day.": "Horchata, jamaica y aguas de frutas de temporada, preparadas frescas cada día.", "Family Owned": "Negocio familiar", "Run by Jasmine, Armando and their four kids since opening in April 2025.": "Atendido por Jasmine, Armando y sus cuatro hijos desde su apertura en abril de 2025.", "Skip the wait — order ahead for pickup straight from our online store.": "Sáltate la fila — ordena con anticipación y recoge directo en nuestra tienda en línea.", "On Elmore Ave": "En Elmore Ave", "3871 Elmore Ave, Suite A — easy to find in northeast Davenport.": "3871 Elmore Ave, Suite A — fácil de encontrar en el noreste de Davenport.", "Word of mouth.": "De boca en boca.", "Among Yelp's Top 10 Best Mexican Food in Davenport, IA": "Entre los 10 mejores de comida mexicana de Yelp en Davenport, IA", "Yelp reviewer": "Reseña en Yelp", "· on the Quesabirria": "· sobre la Quesabirria", "Quad Cities diner": "Comensal de Quad Cities", "Local favorite": "Favorito local", "Address": "Dirección", "Order & Contact": "Pedidos y contacto", "Order online →": "Ordena en línea →", "Hours": "Horario", "Monday": "Lunes", "Tuesday": "Martes", "Wednesday": "Miércoles", "Thursday": "Jueves", "Friday": "Viernes", "Saturday": "Sábado", "Sunday": "Domingo", "Get Directions": "Cómo llegar", "Explore": "Explora", "Our Story": "Nuestra Historia", "Connect": "Conecta", "Directions": "Cómo llegar", "© 2026 Brasero Cocina Mexicana. All Rights Reserved.": "© 2026 Brasero Cocina Mexicana. Todos los derechos reservados.", "Call": "Llamar", "Order": "Ordenar"};
+    var ATTR = {"Brasero Cocina Mexicana home": "Inicio de Brasero Cocina Mexicana", "Primary": "Principal", "Open menu": "Abrir menú", "Menu": "Menú", "Close menu": "Cerrar menú", "Mobile": "Móvil", "Scroll down": "Desplázate hacia abajo", "Previous": "Anterior", "Next": "Siguiente", "Why Brasero": "Por qué Brasero", "Quick actions": "Acciones rápidas", "Map to Brasero Cocina Mexicana, 3871 Elmore Ave, Davenport, IA": "Mapa a Brasero Cocina Mexicana, 3871 Elmore Ave, Davenport, IA", "Esquite — sautéed sweet corn with queso fresco and chile, served in a corn husk on a wooden board at Brasero": "Esquite — maíz dulce salteado con queso fresco y chile, servido en hoja de maíz sobre una tabla de madera en Brasero", "Quesabirria — toasted corn-tortilla quesadillas stuffed with slow-cooked birria beef, served with a rich red consomé for dipping": "Quesabirria — quesadillas de tortilla de maíz doradas, rellenas de birria de res de cocción lenta, servidas con un consomé rojo para remojar", "Brasero Tacos — three tender arrachera tacos each topped with a grilled poblano pepper stuffed with Chihuahua cheese, with rice and black beans": "Brasero Tacos — tres suaves tacos de arrachera, cada uno con un chile poblano asado relleno de queso Chihuahua, con arroz y frijoles negros", "A Brasero specialty plate served alongside a flight of fresh margaritas and aguas frescas": "Un platillo especial de Brasero servido junto a una tabla de margaritas y aguas frescas", "Brasero Guacamole — chunky avocado with lime, cilantro, serrano, red onion and pineapple, served in a stone molcajete": "Brasero Guacamole — aguacate en trozos con limón, cilantro, serrano, cebolla morada y piña, servido en molcajete de piedra", "Brasero Tacos with grilled poblano and Chihuahua cheese, rice and black beans": "Brasero Tacos con chile poblano asado y queso Chihuahua, arroz y frijoles negros", "Quesabirria with a rich red consomé for dipping": "Quesabirria con un consomé rojo para remojar", "Sizzling mixed fajitas with chicken, steak and shrimp over peppers and onions": "Fajitas mixtas chisporroteando, con pollo, res y camarón sobre pimientos y cebolla", "Grilled meat finished with a smoky sauce, served with rice and seasonal vegetables": "Carne a la parrilla con salsa ahumada, servida con arroz y verduras de temporada", "Brasero guacamole served in a stone molcajete": "Guacamole Brasero servido en molcajete de piedra", "Tres leches French toast with strawberries, caramel and an Oreo": "Pan francés de tres leches con fresas, caramelo y una Oreo", "Esquite served in a corn husk on a wooden board with lime": "Esquite servido en hoja de maíz sobre una tabla de madera con limón"};
+    var HTML = {"0": "Auténtica comida callejera de Jalisco — quesabirria, tortas ahogadas<br />y tacos hechos a mano, al fuego del brasero.", "1": "Una cocina familiar, encendida por el <em>brasero</em>.", "2": "Brasero Cocina Mexicana trae los auténticos sabores de <em>Jalisco, México</em> a Davenport. Abierto en abril de 2025 por los esposos Jasmine y Armando — junto con sus cuatro hijos — es un lugar cálido y familiar, construido alrededor de los clásicos callejeros con los que ellos crecieron.", "3": "El nombre <em>Brasero</em> — un anafre de carbón — hace honor a la cocina de fuego vivo y parrilla que es el corazón de la casa. Tacos hechos a mano, birria de cocción lenta, tortas ahogadas bañadas en salsa de habanero y refrescantes aguas frescas caseras. Puro sabor de Jalisco, hecho a mano y servido con orgullo.", "4": "Platillos que valen<br />el viaje.", "5": "Hecho a mano,<br />directo del <em>brasero</em>.", "6": "Encuéntranos en<br />Davenport.", "7": "Auténtica comida callejera de Jalisco, al fuego del brasero.<br />Davenport, Iowa."};
+    var KEY = "brasero_lang";
+    function dec(s){ try{ var e=document.createElement('textarea'); e.innerHTML=s; return e.value; }catch(_){ return String(s); } }
+    function norm(s){ return dec(String(s)).replace(/\s+/g,' ').trim(); }
+    var T={}, A={};
+    for(var k in TEXT){ if(TEXT.hasOwnProperty(k)){ var kk=norm(k); if(kk) T[kk]=TEXT[k]; } }
+    for(var k2 in ATTR){ if(ATTR.hasOwnProperty(k2)){ var na=norm(k2); if(na) A[na]=ATTR[k2]; } }
+    var lang='en';
+    try{
+      var up=new URLSearchParams(location.search).get('lang');
+      if(up==='es'||up==='en'){ lang=up; localStorage.setItem(KEY,up); }
+      else if(localStorage.getItem(KEY)==='es'){ lang='es'; }
+    }catch(_){ try{ if(localStorage.getItem(KEY)==='es') lang='es'; }catch(e){} }
+    var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,CODE:1};
+    var tnodes=[], anodes=[], hnodes=[];
+    var seen=(window.WeakSet)?new WeakSet():null;
+    var seenH=(window.WeakSet)?new WeakSet():null;
+    function nkey(v){ return v.replace(/\s+/g,' ').trim(); }
+    function scan(root){
+      if(!root||root.nodeType!==1) return;
+      var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false), n;
+      while(n=w.nextNode()){
+        var v=n.nodeValue; if(!v) continue; var key=nkey(v); if(!key) continue;
+        var p=n.parentNode; if(!p||SKIP[p.nodeName]) continue;
+        if(!T.hasOwnProperty(key)) continue;
+        if(seen){ if(seen.has(n)) continue; seen.add(n); }
+        tnodes.push({node:n,en:v,key:key});
+      }
+      var names=['placeholder','aria-label','title','alt'];
+      var els=root.querySelectorAll('[placeholder],[aria-label],[title],[alt]');
+      for(var i=0;i<els.length;i++){ var el=els[i];
+        for(var a=0;a<names.length;a++){ var nm=names[a]; if(!el.hasAttribute(nm)) continue;
+          var val=el.getAttribute(nm); var vk=val?nkey(val):''; if(!vk||!A.hasOwnProperty(vk)) continue;
+          anodes.push({el:el,attr:nm,en:val,key:vk});
+        }
+      }
+      var hs=root.querySelectorAll('[data-i18n]');
+      for(var h=0;h<hs.length;h++){ var he=hs[h];
+        if(seenH){ if(seenH.has(he)) continue; seenH.add(he); }
+        var id=he.getAttribute('data-i18n');
+        if(HTML.hasOwnProperty(id)) hnodes.push({el:he,en:he.innerHTML,k:id});
+      }
+    }
+    function repl(orig,es){ var m=orig.match(/^(\s*)([\s\S]*?)(\s*)$/); return m[1]+es+m[3]; }
+    function apply(){
+      for(var i=0;i<tnodes.length;i++){ var o=tnodes[i];
+        o.node.nodeValue=(lang==='es'&&T[o.key]!=null)?repl(o.en,T[o.key]):o.en; }
+      for(var j=0;j<anodes.length;j++){ var e=anodes[j];
+        e.el.setAttribute(e.attr,(lang==='es'&&A[e.key]!=null)?A[e.key]:e.en); }
+      for(var g=0;g<hnodes.length;g++){ var hn=hnodes[g];
+        var want=(lang==='es'&&HTML[hn.k]!=null)?HTML[hn.k]:hn.en;
+        if(hn.el.innerHTML!==want) hn.el.innerHTML=want; }
+      try{ document.documentElement.setAttribute('lang',lang); }catch(_){}
+      var b=document.getElementById('langToggle');
+      if(b){ var ss=b.querySelectorAll('[data-l]'); for(var q=0;q<ss.length;q++){ ss[q].classList.toggle('on',ss[q].getAttribute('data-l')===lang); } }
+    }
+    function setLang(l){ lang=(l==='es')?'es':'en'; try{localStorage.setItem(KEY,lang);}catch(_){}; apply(); }
+    function init(){
+      scan(document.body); apply();
+      var btn=document.getElementById('langToggle');
+      if(btn){ btn.addEventListener('click',function(ev){
+        var el=ev.target; while(el&&el!==btn&&!(el.getAttribute&&el.getAttribute('data-l'))) el=el.parentNode;
+        var l=(el&&el.getAttribute)?el.getAttribute('data-l'):null;
+        setLang(l?l:(lang==='es'?'en':'es'));
+      }); }
+      if(window.MutationObserver){
+        var pending=false;
+        var mo=new MutationObserver(function(){ if(pending) return; pending=true;
+          setTimeout(function(){ pending=false; var b0=tnodes.length+anodes.length+hnodes.length; scan(document.body); if(tnodes.length+anodes.length+hnodes.length!==b0) apply(); },160); });
+        mo.observe(document.body,{childList:true,subtree:true});
+      } else { setTimeout(function(){ scan(document.body); apply(); },1200); setTimeout(function(){ scan(document.body); apply(); },3000); }
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  })();
+
+  </script>
 </body>
 </html>

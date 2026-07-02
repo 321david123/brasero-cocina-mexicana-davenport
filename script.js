@@ -104,14 +104,16 @@
       });
     }
     // Hero headline (single tween — no data-reveal on this element)
-    gsap.from("[data-hero-line]", {
-      yPercent: 110, opacity: 0, duration: 1.1, ease: "power4.out", delay: 0.15,
-      onComplete: function () {
-        document.querySelectorAll("[data-hero-line]").forEach(function (e) {
-          e.style.opacity = "1"; e.style.transform = "none";
-        });
-      }
-    });
+    if (document.querySelector("[data-hero-line]")) {
+      gsap.from("[data-hero-line]", {
+        yPercent: 110, opacity: 0, duration: 1.1, ease: "power4.out", delay: 0.15,
+        onComplete: function () {
+          document.querySelectorAll("[data-hero-line]").forEach(function (e) {
+            e.style.opacity = "1"; e.style.transform = "none";
+          });
+        }
+      });
+    }
   }
 
   /* ---------- Parallax media ---------- */
@@ -144,34 +146,53 @@
 
   /* ---------- Gallery Swiper ---------- */
   if (window.Swiper) {
-    new Swiper(".gallery__swiper", {
-      slidesPerView: "auto",
-      spaceBetween: 20,
-      grabCursor: true,
-      navigation: { nextEl: ".gallery__btn--next", prevEl: ".gallery__btn--prev" },
-      breakpoints: { 760: { spaceBetween: 28 } }
-    });
+    if (document.querySelector(".gallery__swiper")) {
+      new Swiper(".gallery__swiper", {
+        slidesPerView: "auto",
+        spaceBetween: 20,
+        grabCursor: true,
+        navigation: { nextEl: ".gallery__btn--next", prevEl: ".gallery__btn--prev" },
+        breakpoints: { 760: { spaceBetween: 28 } }
+      });
+    }
 
-    new Swiper(".reviews__swiper", {
-      slidesPerView: 1,
-      loop: true,
-      autoplay: { delay: 5200, disableOnInteraction: false },
-      pagination: { el: ".reviews__dots", clickable: true },
-      effect: "fade",
-      fadeEffect: { crossFade: true }
-    });
+    if (document.querySelector(".reviews__swiper")) {
+      new Swiper(".reviews__swiper", {
+        slidesPerView: 1,
+        loop: true,
+        autoplay: { delay: 5200, disableOnInteraction: false },
+        pagination: { el: ".reviews__dots", clickable: true },
+        effect: "fade",
+        fadeEffect: { crossFade: true }
+      });
+    }
   }
 
-  /* ---------- Highlight today's hours row ---------- */
+  /* ---------- Highlight today's row ONLY when actually open now ---------- */
   (function () {
-    var table = document.getElementById("hours");
-    if (!table) return;
-    var rows = table.querySelectorAll("tr");
-    // Row order: Mon..Sun (index 0..6). JS getDay(): 0=Sun..6=Sat
-    var day = new Date().getDay();
-    var map = { 0: 6, 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5 };
-    var idx = map[day];
-    if (rows[idx]) rows[idx].classList.add("is-now");
+    var rows = document.querySelectorAll("#hours tbody tr");
+    if (!rows.length) return;
+    // open/close in minutes from midnight; close > 1440 = runs past midnight into next day
+    var HRS = {
+      0: { o: 600, c: 1080 },  // Sun 10:00 AM – 6:00 PM
+      1: { o: 600, c: 1260 },  // Mon 10:00 AM – 9:00 PM
+      2: { o: 600, c: 1260 },  // Tue 10:00 AM – 9:00 PM
+      3: { o: 600, c: 1260 },  // Wed 10:00 AM – 9:00 PM
+      4: { o: 600, c: 1260 },  // Thu 10:00 AM – 9:00 PM
+      5: { o: 600, c: 1260 },  // Fri 10:00 AM – 9:00 PM
+      6: { o: 600, c: 1260 }   // Sat 10:00 AM – 9:00 PM
+    };
+    var d = new Date();
+    var day = d.getDay();                       // 0 Sun .. 6 Sat
+    var now = d.getHours() * 60 + d.getMinutes();
+    var open = false;
+    var t = HRS[day];
+    if (t && now >= t.o && now < Math.min(t.c, 1440)) open = true;   // today's shift, up to midnight
+    var yt = HRS[(day + 6) % 7];                                     // yesterday
+    if (yt && yt.c > 1440 && now < (yt.c - 1440)) open = true;       // still open from last night's late shift
+    if (!open) return;                                               // closed → no highlight, no "Open now"
+    var rowIndex = day === 0 ? 6 : day - 1;     // table order: Mon..Sun
+    if (rows[rowIndex]) rows[rowIndex].classList.add("is-now");
   })();
 
   // refresh ScrollTrigger after load (images settle)
